@@ -1,0 +1,791 @@
+/* ============================================================
+   EXPENSE TRACKER — GLOBAL STYLESHEET
+   Color palette:
+     --primary       #013e37  (dark forest green) → navbars, headings, primary buttons
+     --primary-light #025248  → hover states on primary
+     --primary-mid   #036857  → lighter green accents
+     --primary-soft  #d4ede9  → very light green tint for backgrounds
+     --accent        #ffefb3  → warm pale yellow, secondary buttons, badges
+     --accent-dark   #ffd966  → deeper yellow for hover on accent elements
+     --accent-deeper #f0c419  → strong yellow highlight
+     --bg            #f9f4d9  → page background (very light yellow)
+     --bg-card       #ffffff  → card surfaces
+     --text          #0d2b27  → main body text (darkened green-tinted black)
+     --text-muted    #4a6b66  → secondary text
+     --danger        #c0392b  → delete / error only (minimal red)
+     --success       #1a7a52  → success messages
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --primary:       #013e37;
+    --primary-light: #025248;
+    --primary-mid:   #036857;
+    --primary-soft:  #d4ede9;
+    --accent:        #ffefb3;
+    --accent-dark:   #ffd966;
+    --accent-deeper: #f0c419;
+    --bg:            #f9f4d9;
+    --bg-card:       #ffffff;
+    --text:          #0d2b27;
+    --text-muted:    #4a6b66;
+    --danger:        #c0392b;
+    --danger-hover:  #a02d22;
+    --success:       #1a7a52;
+    --border:        #cce5e0;
+    --shadow:        0 2px 12px rgba(1, 62, 55, 0.10);
+    --shadow-hover:  0 6px 24px rgba(1, 62, 55, 0.18);
+    --radius:        12px;
+    --radius-sm:     8px;
+    --transition:    0.2s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Page background: warm pale yellow */
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--primary-mid);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+a:hover { color: var(--primary); text-decoration: underline; }
+
+/* ---------- NAVBAR ---------- */
+/* Dark green bar at the top with yellow text */
+.navbar {
+    background-color: var(--primary);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* App brand / logo text */
+.nav-brand {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* Middle nav links group — flex:1 lets it grow but centres itself without pushing username off */
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+}
+
+/* Nav page-switching buttons */
+.nav-btn {
+    background: transparent;
+    border: 2px solid transparent;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    opacity: 0.85;
+}
+.nav-btn:hover {
+    background: rgba(255, 239, 179, 0.15);
+    border-color: var(--accent);
+    opacity: 1;
+}
+/* Active (current page) nav button gets accent border + full opacity */
+.nav-btn.active {
+    border-color: var(--accent);
+    background: rgba(255, 239, 179, 0.2);
+    opacity: 1;
+}
+
+/* Right side: username + logout — flex-shrink:0 prevents it from being squished */
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;         /* never compress the right side */
+    min-width: 0;
+}
+
+.username-badge {
+    font-size: 0.9rem;
+    color: var(--accent);
+    opacity: 0.95;
+    white-space: nowrap;    /* keep the full username on one line, never wrap or clip */
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- MAIN CONTENT AREA ---------- */
+.main-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* ---------- PAGE HEADER ---------- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* ---------- BUTTONS ---------- */
+
+/* Base button shape — shared by all variants */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background var(--transition), color var(--transition),
+                border-color var(--transition), box-shadow var(--transition),
+                transform var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+
+/* Primary: dark green bg, yellow text — for main CTAs */
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--accent);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Secondary: yellow bg, dark green text — for supporting actions */
+.btn-secondary {
+    background-color: var(--accent);
+    color: var(--primary);
+    border-color: var(--accent-dark);
+}
+.btn-secondary:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-deeper);
+    box-shadow: var(--shadow);
+}
+
+/* Outline: transparent, dark green border — for subtle actions */
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+.btn-outline:hover {
+    background-color: var(--primary-soft);
+}
+
+/* Logout: stands out clearly on the dark navbar with a warm-red fill */
+.btn-logout {
+    background-color: #a02d22;
+    color: #fff;
+    border-color: #a02d22;
+    font-size: 0.88rem;
+    padding: 0.4rem 1.1rem;
+    letter-spacing: 0.3px;
+}
+.btn-logout:hover {
+    background-color: #7d2219;
+    border-color: #7d2219;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Danger: for delete actions */
+.btn-danger {
+    background-color: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+}
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+    border-color: var(--danger-hover);
+}
+
+/* Small button variant (table action buttons) */
+.btn-sm {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.75rem;
+}
+
+/* Full-width button (inside forms) */
+.btn-full { width: 100%; }
+
+/* ---------- FORMS — Shared Styles ---------- */
+
+/* Wrapper that gives a form centered white card look */
+.form-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    max-width: 540px;
+    border: 1px solid var(--border);
+}
+
+/* Vertical stack for each label+input pair */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.1rem;
+}
+
+/* Side-by-side form groups (amount + category) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.1rem;
+}
+
+/* Label above an input */
+.form-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.3px;
+}
+
+/* Inputs, selects, textareas — shared appearance */
+.form-input {
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+}
+.form-input:focus {
+    border-color: var(--primary-mid);
+    box-shadow: 0 0 0 3px rgba(1,62,55,0.12);
+    background: #fff;
+}
+.form-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+
+/* Textarea inherits form-input but resizes vertically only */
+textarea.form-input { resize: vertical; min-height: 70px; }
+
+/* ---------- AUTH PAGES (Login / Register) ---------- */
+
+/* Full-screen centered layout for auth pages */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    padding: 1.5rem;
+}
+
+/* White card sitting in the center */
+.auth-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+/* Big emoji icon at top of auth card */
+.auth-logo {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* App name on auth card */
+.auth-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+/* Tagline below the title */
+.auth-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+}
+
+/* The <form> inside the auth card — left-align text */
+.auth-form { text-align: left; }
+
+/* Link to switch between login and register */
+.auth-switch {
+    margin-top: 1.4rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ---------- FEEDBACK MESSAGES ---------- */
+
+/* Error shown below a form field on failure */
+.error-msg {
+    background: #fde8e8;
+    color: var(--danger);
+    border: 1px solid #f5c6c6;
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+/* Success shown on successful action */
+.success-msg {
+    background: #d4f1e4;
+    color: var(--success);
+    border: 1px solid #a3dfbf;
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+/* Utility: hides an element (toggled by JS) */
+.hidden { display: none !important; }
+
+/* ---------- DASHBOARD — Stats Cards ---------- */
+
+/* 3-column responsive grid of stat cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Each stat card is a colored box with an icon and number */
+.stat-card {
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+.stat-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Income card: dark primary green */
+.income-card {
+    background: var(--primary);
+    color: var(--accent);
+}
+
+/* Expense card: mid green */
+.expense-card {
+    background: var(--primary-mid);
+    color: var(--accent);
+}
+
+/* Balance card — positive balance: a slightly lighter green */
+.balance-card.positive {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* Balance card — negative balance (spent more than earned): deeper yellow-gold */
+.balance-card.negative {
+    background: var(--accent-dark);
+    color: var(--primary);
+}
+
+/* Large emoji icon on stat cards */
+.stat-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+}
+
+/* Label (e.g. "Total Income") */
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Large number (e.g. ₹12,500.00) */
+.stat-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-top: 0.1rem;
+}
+
+/* ---------- DASHBOARD — Quick Actions ---------- */
+.quick-actions {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* Row of action buttons */
+.action-btns {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ---------- DASHBOARD — Recent Expenses ---------- */
+.recent-expenses {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* Container for each expense row */
+.expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Single row: left = title+badge, right = amount */
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: background var(--transition);
+}
+.expense-item:hover { background: var(--primary-soft); }
+
+/* Left side of an expense item */
+.expense-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Title text in expense item */
+.expense-title {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Amount on the right of expense item */
+.expense-amount {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--primary);
+}
+
+/* ---------- CATEGORY BADGE ---------- */
+/* Small pill label showing expense category */
+.category-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--primary);
+    border: 1px solid var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* ---------- EMPTY STATE ---------- */
+/* Shown when there are no expenses yet */
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 2rem 1rem;
+    font-style: italic;
+}
+
+/* ---------- EXPENSES PAGE — Filter Bar ---------- */
+.filter-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    background: var(--bg-card);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* Filter inputs are smaller than full-width */
+.filter-input {
+    max-width: 220px;
+    flex: 1 1 160px;
+    background: var(--bg);
+}
+
+/* ---------- EXPENSES PAGE — Table ---------- */
+.table-container {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+/* Full-width, collapsed borders table */
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+/* Table header: dark green background with yellow text */
+.expense-table thead tr {
+    background-color: var(--primary);
+    color: var(--accent);
+}
+.expense-table th {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Table body rows: alternating white / light yellow */
+.expense-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+}
+.expense-table tbody tr:nth-child(even) {
+    background-color: var(--bg);
+}
+.expense-table tbody tr:hover {
+    background-color: var(--primary-soft);
+}
+
+/* Table data cells */
+.expense-table td {
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* Amount column: bold green number */
+.amount-cell {
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Actions column (Edit / Delete buttons) */
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* ---------- MODAL ---------- */
+/* Covers entire viewport with a dark overlay */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* Semi-transparent dark overlay behind the modal box */
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(1, 62, 55, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* The white floating card of the modal */
+.modal-box {
+    position: relative;
+    z-index: 10;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(1,62,55,0.25);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+}
+
+/* Modal top bar: title + close button */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+.modal-header h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Close button (x) in modal header */
+.modal-close {
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+}
+.modal-close:hover { background: var(--accent-dark); }
+
+/* Space above the submit button inside a modal */
+.modal-footer { margin-top: 0.5rem; }
+
+/* ---------- ADD INCOME PAGE ---------- */
+/* Wraps the income form in a constrained card */
+.income-page-wrapper {
+    max-width: 540px;
+}
+
+/* ---------- LOADING SPINNER (simple text spinner) ---------- */
+.btn-loader { opacity: 0.7; }
+
+/* ---------- SCROLLBAR Customization ---------- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--primary-soft);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary-mid); }
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 1rem;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+    .nav-links { order: 3; width: 100%; justify-content: center; }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content { padding: 1.25rem 1rem 3rem; }
+
+    .expense-table { font-size: 0.82rem; }
+    .expense-table th, .expense-table td { padding: 0.65rem 0.6rem; }
+
+    .filter-bar { flex-direction: column; align-items: stretch; }
+    .filter-input { max-width: 100%; }
+
+    .page-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+    .auth-card { padding: 1.75rem 1.25rem; }
+    .modal-box { padding: 1.25rem; }
+    .stat-value { font-size: 1.35rem; }
+}

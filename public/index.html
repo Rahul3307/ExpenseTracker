@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExpenseTracker</title>
+    <!-- Link to our theme stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!--
+        #app is the single mount point.
+        Every page (login, register, dashboard, expenses, add-income)
+        is rendered here by app.js using innerHTML.
+        Nothing else lives in the body — the JS controls everything.
+    -->
+    <div id="app"></div>
+
+    <!-- Load the SPA logic last so the DOM is ready -->
+    <script src="app.js"></script>
+</body>
+</html>
